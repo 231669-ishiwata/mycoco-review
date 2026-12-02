@@ -3695,6 +3695,13 @@ body:has(.t-app) { background:#ebe7e1; }
 /* 12/02 庭のピクニック: お皿の縁を薄めに(#e6ddcf → #f1ece3) */
 .t-app .scene.scene-garden .mood-warmth:before { background:radial-gradient(ellipse 36px 9px at 70% 64%,#fbf8f2 0 58%,#f1ece3 62% 94%,transparent 98%),repeating-linear-gradient(90deg,rgba(214,140,130,.55) 0 10px,transparent 10px 20px),repeating-linear-gradient(0deg,rgba(214,140,130,.55) 0 8px,transparent 8px 16px),#f4ead7; }
 
+/* 12/02 タイトル画面: my coco と文章の位置を固定(画面の長さで動かない)。上のピンクの丸とロゴが重ならない高さにおき、はじめるボタンだけが画面の下にそろう */
+.t-start .t-start-copy { justify-content:flex-start;padding-top:209px; }
+/* 12/02 タイトル画面: 水色の丸はこれまでどおり画面の下にそろえる。ただし画面が短いときは「あなたのcocoをつくりましょう。」にかからない高さより上には来ない */
+.t-start-blobs i:nth-child(3) { top:max(505px, calc(100% - 200px));bottom:auto; }
+/* 12/02 タイトル画面: 緑の丸は固定しない。「あなたのcocoをつくりましょう。」に重ならないよう、少し右へ */
+.t-start-blobs i:nth-child(2) { right:-205px; }
+
 /* ===== 景色: テーマカラー(ピンクオレンジ #e3a08b・水色 #a3c5cf・緑 #a5c39a)で、にぎやかで明るく ===== */
 /* 部屋 */
 .t-app .scene.scene-room:not(:has(.mood-dream)) .scene-sky { background:radial-gradient(at 77% 43%,rgba(255,226,196,.45),transparent 40%),linear-gradient(135deg,#f6e3d8,#eed5cb); }
